@@ -43,26 +43,11 @@ footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
     <p>Build smarter. Stay secure. Create something great.</p>
   </div>
   <div class="stats">
-    <div class="stat"><b id="sectionCount">06</b><small>SECTIONS</small></div>
+    <div class="stat"><b id="sectionCount">00</b><small>SECTIONS</small></div>
     <div class="stat"><b>04</b><small>QUICK TOOLS</small></div>
     <div class="stat"><b>24/7</b><small>WORKSPACE</small></div>
   </div>
-  <div class="controls">
-    <input class="search" id="search" placeholder="Search workspace..." aria-label="Search workspace">
-    <div class="filters" id="filters">
-      <button class="active" data-filter="all">All</button><button data-filter="build">Build</button><button data-filter="security">Security</button>
-    </div>
-    <select class="sort" id="sort" aria-label="Sort sections"><option value="default">Featured</option><option value="az">A to Z</option></select>
-  </div>
-  <div class="grid" id="cards">
-    <article class="card" data-category="build" data-title="Command Directory" data-page="workspace"><div class="cardtop"><span class="chip">WORKSPACE</span><div class="symbol">⌁</div><h3>COMMAND DIRECTORY</h3><small>LEX-STUDIO TOOLS</small></div><div class="cardbody"><b>Command Directory</b><p>Browse useful commands, shortcuts, and references.</p><div class="cardfoot"><span>⌘ QUICK ACCESS</span><span>OPEN ↗</span></div></div></article>
-    <article class="card" data-category="build" data-title="Code Lab" data-page="workspace"><div class="cardtop"><span class="chip">BUILD</span><div class="symbol">&lt;/&gt;</div><h3>CODE LAB</h3><small>CREATE • TEST • LEARN</small></div><div class="cardbody"><b>Code Lab</b><p>Your space for coding experiments and projects.</p><div class="cardfoot"><span>01 EDITOR</span><span>OPEN ↗</span></div></div></article>
-    <article class="card" data-category="build" data-title="Developer Tools" data-page="workspace"><div class="cardtop"><span class="chip">TOOLS</span><div class="symbol">⚒</div><h3>DEVELOPER TOOLS</h3><small>EVERYDAY UTILITIES</small></div><div class="cardbody"><b>Developer Tools</b><p>Handy utilities for your development workflow.</p><div class="cardfoot"><span>04 UTILITIES</span><span>OPEN ↗</span></div></div></article>
-    <article class="card" data-category="security" data-title="Security Center" data-page="security"><div class="cardtop"><span class="chip">SECURITY</span><div class="symbol">⬡</div><h3>SECURITY CENTER</h3><small>STAY PROTECTED</small></div><div class="cardbody"><b>Security Center</b><p>Cybersecurity basics and account safety checklist.</p><div class="cardfoot"><span>SAFE WORKSPACE</span><span>OPEN ↗</span></div></div></article>
-    <article class="card" data-category="security" data-title="Firewall Dashboard" data-page="security"><div class="cardtop"><span class="chip">NETWORK</span><div class="symbol">♨</div><h3>FIREWALL DASHBOARD</h3><small>NETWORK SAFETY</small></div><div class="cardbody"><b>Firewall Dashboard</b><p>Organize firewall setup and review tasks.</p><div class="cardfoot"><span>CHECKLIST</span><span>OPEN ↗</span></div></div></article>
-    <article class="card" data-category="build" data-title="Settings" data-page="about"><div class="cardtop"><span class="chip">PREFERENCES</span><div class="symbol">⚙</div><h3>SETTINGS</h3><small>PERSONALIZE WORKSPACE</small></div><div class="cardbody"><b>Settings</b><p>Workspace information and preferences.</p><div class="cardfoot"><span>CONFIGURE</span><span>OPEN ↗</span></div></div></article>
-    <div class="empty" id="empty"><strong>No matching sections</strong>Try another search or category.</div>
-  </div>
+  <div class="empty" style="display:block"><strong>Welcome to LEX-STUDIO</strong>Your developer workspace is ready.</div>
   <footer>© 2026 LEX-STUDIO · Developer Workspace</footer>
 </section>
 <section class="page" id="workspace"><div class="subhead"><div><h2>Workspace</h2><p>Build, explore, and organize your development work.</p></div></div><div class="grid">
@@ -83,11 +68,7 @@ function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));documen
 document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 document.querySelectorAll('.card[data-page]').forEach(c=>c.addEventListener('click',()=>go(c.dataset.page)));
 document.getElementById('profileBtn').addEventListener('click',()=>go('about'));
-const cards=[...document.querySelectorAll('#cards .card')],search=document.getElementById('search'),empty=document.getElementById('empty');let filter='all';
-function update(){let q=search.value.toLowerCase(),shown=0;cards.forEach(c=>{let ok=c.dataset.title.toLowerCase().includes(q)&&(filter==='all'||c.dataset.category===filter);c.style.display=ok?'':'none';if(ok)shown++;});empty.style.display=shown?'none':'block';}
-search.addEventListener('input',update);
-document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));update();}));
-document.getElementById('sort').addEventListener('change',e=>{let grid=document.getElementById('cards');let sorted=[...cards].sort((a,b)=>e.target.value==='az'?a.dataset.title.localeCompare(b.dataset.title):0);sorted.forEach(c=>grid.insertBefore(c,empty));});
+
 </script>
 </body>
 </html>
