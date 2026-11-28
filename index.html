@@ -76,18 +76,54 @@ footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
 </div></section>
 <section class="page" id="about"><div class="subhead"><div><h2>About LEX-STUDIO</h2><p>Developer Workspace • Cyber Tools</p></div></div><div class="empty" style="display:block"><strong>LEX-STUDIO</strong>A modern dark-blue workspace for development and cybersecurity learning.</div></section>
 </main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 const pages=[...document.querySelectorAll('.page')];
 function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 document.querySelectorAll('.card[data-page]').forEach(c=>c.addEventListener('click',()=>go(c.dataset.page)));
-let signedIn=false;
-document.getElementById('authBtn').addEventListener('click',()=>{signedIn=!signedIn;document.getElementById('authBtn').textContent=signedIn?'Log out':'Sign in';document.getElementById('profileName').textContent=signedIn?'Lex User':'Guest';document.getElementById('avatar').textContent=signedIn?'L':'G';});
+// Firebase setup: replace the placeholder values with your Firebase web app config.
+const firebaseConfig = {
+  apiKey: "AIzaSyCkwoipnfc-qnZn5Xrerkf2EhvI-7-3mUY",
+  authDomain: "lex-studio-c64ab.firebaseapp.com",
+  projectId: "lex-studio-c64ab",
+  storageBucket: "lex-studio-c64ab.firebasestorage.app",
+  messagingSenderId: "414495065002",
+  appId: "1:414495065002:web:d13a7082c130021f4fe1d3",
+  measurementId: "G-NQB3BGHY9H"
+};
+const authModal=document.getElementById('authModal'),authForm=document.getElementById('authForm');
+let signupMode=false;
+function showAuth(){authModal.style.display='flex';document.getElementById('authError').textContent='';}
+function hideAuth(){authModal.style.display='none';}
+document.getElementById('authBtn').addEventListener('click',()=>{if(firebase.auth().currentUser){firebase.auth().signOut();}else showAuth();});
+document.getElementById('closeAuth').addEventListener('click',hideAuth);
+document.getElementById('switchAuth').addEventListener('click',()=>{signupMode=!signupMode;document.getElementById('authTitle').textContent=signupMode?'Create LEX-STUDIO account':'Sign in to LEX-STUDIO';document.getElementById('authSubmit').textContent=signupMode?'Sign up':'Sign in';document.getElementById('switchAuth').textContent=signupMode?'Already have an account? Sign in':'Create an account';document.getElementById('authError').textContent='';});
+authForm.addEventListener('submit',async(e)=>{e.preventDefault();const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;const err=document.getElementById('authError');err.textContent='';try{if(signupMode)await firebase.auth().createUserWithEmailAndPassword(email,password);else await firebase.auth().signInWithEmailAndPassword(email,password);hideAuth();}catch(error){err.textContent=error.message;}});
+if(firebaseConfig.apiKey!=='PASTE_API_KEY_HERE'){firebase.initializeApp(firebaseConfig);firebase.auth().onAuthStateChanged(user=>{document.getElementById('authBtn').textContent=user?'Log out':'Sign in';document.getElementById('profileName').textContent=user?(user.email||'User'):'Guest';document.getElementById('avatar').textContent=user?(user.email||'U').charAt(0).toUpperCase():'G';});}else{document.getElementById('authBtn').addEventListener('click',()=>alert('Firebase configuration is missing.'));}
+
 const cards=[...document.querySelectorAll('#cards .card')],search=document.getElementById('search'),empty=document.getElementById('empty');let filter='all';
 function update(){let q=search.value.toLowerCase(),shown=0;cards.forEach(c=>{let ok=c.dataset.title.toLowerCase().includes(q)&&(filter==='all'||c.dataset.category===filter);c.style.display=ok?'':'none';if(ok)shown++;});empty.style.display=shown?'none':'block';}
 search.addEventListener('input',update);
 document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));update();}));
 document.getElementById('sort').addEventListener('change',e=>{let grid=document.getElementById('cards');let sorted=[...cards].sort((a,b)=>e.target.value==='az'?a.dataset.title.localeCompare(b.dataset.title):0);sorted.forEach(c=>grid.insertBefore(c,empty));});
 </script>
+
+<!-- Authentication dialog -->
+<div id="authModal" style="display:none;position:fixed;inset:0;background:#000b;z-index:99;align-items:center;justify-content:center;padding:18px">
+  <div style="width:min(420px,100%);background:#071426;border:1px solid #1b4778;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0008">
+    <h2 id="authTitle" style="margin-top:0">Sign in to LEX-STUDIO</h2>
+    <form id="authForm">
+      <label style="display:block;margin:12px 0 6px">Email</label><input id="authEmail" type="email" required placeholder="you@example.com" style="width:100%;padding:12px;border-radius:10px;background:#030712;color:white;border:1px solid #1b4778">
+      <label style="display:block;margin:12px 0 6px">Password</label><input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters" style="width:100%;padding:12px;border-radius:10px;background:#030712;color:white;border:1px solid #1b4778">
+      <p id="authError" style="color:#ff8b8b"></p>
+      <button id="authSubmit" type="submit" style="width:100%;padding:12px;border:0;border-radius:10px;background:#1677ff;color:white;font-weight:bold;cursor:pointer">Sign in</button>
+    </form>
+    <p style="margin-bottom:6px"><button id="switchAuth" style="background:none;border:0;color:#4da3ff;cursor:pointer">Create an account</button></p>
+    <button id="closeAuth" style="background:none;border:0;color:#91a7c4;cursor:pointer">Close</button>
+  </div>
+</div>
+
 </body>
 </html>
