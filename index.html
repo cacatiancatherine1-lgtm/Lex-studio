@@ -46,6 +46,16 @@ footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
     <div class="stat"><b>04</b><small>QUICK ACCESS</small></div>
     <div class="stat"><b>24/7</b><small>WORKSPACE</small></div>
   </div>
+  <div class="controls">
+    <input class="search" id="search" placeholder="Search plugins..." aria-label="Search plugins">
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">All</button><button data-filter="build">Build</button><button data-filter="security">Security</button>
+    </div>
+    <select class="sort" id="sort" aria-label="Sort sections"><option value="default">Newest</option><option value="az">A to Z</option></select>
+  </div>
+  <div class="grid" id="cards">
+    <div class="empty" id="empty" style="display:block"><strong>No tools available</strong>Tools and cards have been removed.</div>
+  </div>
   <footer>© 2026 LEX-STUDIO · Developer Workspace</footer>
 </section>
 <section class="page" id="workspace"><div class="subhead"><div><h2>Workspace</h2><p>Build, explore, and organize your development work.</p></div></div><div class="grid">
@@ -100,7 +110,7 @@ document.querySelectorAll('.card[data-page]').forEach(c=>{
 });
 
 const firebaseConfig={
-  apiKey:"AIzaSyCkwoipnfc-qnZn5Xrerkf2EhvI-7f3mUY",
+  apiKey:"AIzaSyCkwoipnfc-qnZn5Xrerkf2EhvI-7-3mUY",
   authDomain:"lex-studio-c64ab.firebaseapp.com",
   projectId:"lex-studio-c64ab",
   storageBucket:"lex-studio-c64ab.firebasestorage.app",
