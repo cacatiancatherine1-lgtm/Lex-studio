@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050b18">
-<title>LEX-STUDIO | Developer Hub</title>
+<title>RX-STUDIO | Developer Hub</title>
 <style>
-:root{--bg:#030712;--panel:#071426;--panel2:#0b1d35;--line:#16365e;--blue:#1677ff;--cyan:#4da3ff;--text:#f4f8ff;--muted:#91a7c4}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 28%,#0b2b55 0,transparent 48%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
-button,input{font:inherit}.top{height:72px;border-bottom:1px solid #16365e;background:#030b18ee;display:flex;align-items:center;gap:26px;padding:0 4.2%;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+:root{--bg:#030712;--panel:#071426;--panel2:#0b1d35;--line:#14532d;--blue:#22c55e;--cyan:#86efac;--text:#f4f8ff;--muted:#91a7c4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 28%,#064e3b 0,transparent 48%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}.top{height:72px;border-bottom:1px solid #14532d;background:#030b18ee;display:flex;align-items:center;gap:26px;padding:0 4.2%;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
 .brandmini{font-weight:950;letter-spacing:3px;font-size:18px;white-space:nowrap}.brandmini span{color:var(--blue)}.brandicon{font-size:25px;margin-right:10px;color:white}
-nav{display:flex;align-items:center;gap:8px;flex:1}nav button,.topaction{background:transparent;border:1px solid transparent;color:#a8bad3;padding:10px 15px;border-radius:12px;cursor:pointer}nav button.active,nav button:hover{background:#102c50;border-color:#176bd1;color:white;box-shadow:0 4px 18px #087bff30}
-.topaction{border-color:#1b4b80;background:#0a1c33;color:#eee}.topright{display:flex;align-items:center;gap:12px}.discord{border:1px solid #1b4b80;background:#091a30;color:#eee;padding:10px 16px;border-radius:13px;text-decoration:none;white-space:nowrap}.profile{display:flex;align-items:center;gap:10px;border:1px solid #1b4b80;background:#0a1b31;padding:6px 12px;border-radius:24px;color:#eee;white-space:nowrap}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#123b6c;font-weight:800}.role{font-size:9px;letter-spacing:1px;border:1px solid #24558b;border-radius:20px;padding:4px 8px;color:#9fc8ff}.wrap{max-width:1440px;margin:auto;padding:38px 3.2% 48px}
-.hero{text-align:center;padding:86px 12px 22px}.mark{width:250px;height:180px;margin:0 auto 12px;position:relative;display:grid;place-items:center;color:white;font-weight:1000;font-size:94px;letter-spacing:-9px;text-shadow:0 0 24px #1685ff70}.mark:before{content:"";position:absolute;width:245px;height:70px;border:5px solid var(--blue);border-left-color:transparent;border-radius:50%;transform:rotate(-18deg);filter:drop-shadow(0 0 10px #1677ff80)}.crown{position:absolute;top:0;font-size:42px;color:#78baff;letter-spacing:0;text-shadow:0 0 12px #1677ff99}.hero h1{margin:0;font-size:clamp(30px,4vw,46px);letter-spacing:6px;font-weight:950}.hero h1 span{color:var(--blue)}.tagline{font-size:11px;letter-spacing:3px;color:#79b8ff;margin-top:8px}.hero p{color:var(--muted);margin:14px 0 0}
-.stats{display:flex;justify-content:center;gap:18px;margin:24px auto 86px}.stat{width:180px;padding:20px 12px;border:1px solid #174477;border-radius:18px;background:linear-gradient(145deg,#0c2442,#061326);text-align:center;box-shadow:0 8px 25px #0005}.stat b{display:block;font-size:32px}.stat small{font-size:11px;letter-spacing:1.5px;color:#8eadd0}
-.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}.search{flex:1;min-width:220px;background:#071426;border:1px solid #1b4778;border-radius:15px;padding:17px 20px;color:white;outline:none;font-size:15px}.search:focus{border-color:#278bff;box-shadow:0 0 0 3px #1677ff24}.filters{display:flex;gap:5px;padding:5px;border:1px solid #173d68;border-radius:15px;background:#071426}.filters button,.sort{border:0;background:transparent;color:#a8bad3;padding:11px 17px;border-radius:10px;cursor:pointer}.filters button.active,.filters button:hover{background:#1677ff;color:white;box-shadow:0 2px 14px #1677ff55}.sort{border:1px solid #173d68;background:#071426;min-width:180px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{border:1px solid #1b4774;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#0b2040,#061329);min-height:190px;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-3px);border-color:#22baff;box-shadow:0 12px 28px #00152e}
-.cardtop{height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse at 50% 20%,#123c6c,#081a34 70%);border-bottom:1px solid #163b64}.chip{position:absolute;left:12px;top:12px;font-size:9px;letter-spacing:1px;border:1px solid #2376aa;color:#a9eaff;border-radius:20px;padding:4px 8px;background:#092849}.symbol{font-size:32px;color:#57d4ff;text-shadow:0 0 18px #08a9ff}.cardtop h3{font-size:17px;letter-spacing:1px;margin:5px 0 0}.cardtop small{font-size:9px;color:#8eadd0;letter-spacing:1.5px}.cardbody{padding:13px 15px}.cardbody b{font-size:13px}.cardbody p{margin:5px 0 0;color:#91afd0;font-size:11px;min-height:32px}.cardfoot{display:flex;justify-content:space-between;color:#6f94bd;font-size:10px;margin-top:10px}.empty{display:none;grid-column:1/-1;text-align:center;padding:45px 15px;border:1px dashed #1b4774;border-radius:15px;color:#9bb8d8}.empty strong{display:block;color:white;font-size:18px}
+nav{display:flex;align-items:center;gap:8px;flex:1}nav button,.topaction{background:transparent;border:1px solid transparent;color:#a8bad3;padding:10px 15px;border-radius:12px;cursor:pointer}nav button.active,nav button:hover{background:#14532d;border-color:#176bd1;color:white;box-shadow:0 4px 18px #22c55e30}
+.topaction{border-color:#166534;background:#052e16;color:#eee}.topright{display:flex;align-items:center;gap:12px}.discord{border:1px solid #166534;background:#052e16;color:#eee;padding:10px 16px;border-radius:13px;text-decoration:none;white-space:nowrap}.profile{display:flex;align-items:center;gap:10px;border:1px solid #166534;background:#052e16;padding:6px 12px;border-radius:24px;color:#eee;white-space:nowrap}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#14532d;font-weight:800}.role{font-size:9px;letter-spacing:1px;border:1px solid #25834b;border-radius:20px;padding:4px 8px;color:#9fc8ff}.wrap{max-width:1440px;margin:auto;padding:38px 3.2% 48px}
+.hero{text-align:center;padding:86px 12px 22px}.mark{width:250px;height:180px;margin:0 auto 12px;position:relative;display:grid;place-items:center;color:white;font-weight:1000;font-size:94px;letter-spacing:-9px;text-shadow:0 0 24px #22c55e70}.mark:before{content:"";position:absolute;width:245px;height:70px;border:5px solid var(--blue);border-left-color:transparent;border-radius:50%;transform:rotate(-18deg);filter:drop-shadow(0 0 10px #22c55e80)}.crown{position:absolute;top:0;font-size:42px;color:#86efac;letter-spacing:0;text-shadow:0 0 12px #22c55e99}.hero h1{margin:0;font-size:clamp(30px,4vw,46px);letter-spacing:6px;font-weight:950}.hero h1 span{color:var(--blue)}.tagline{font-size:11px;letter-spacing:3px;color:#79b8ff;margin-top:8px}.hero p{color:var(--muted);margin:14px 0 0}
+.stats{display:flex;justify-content:center;gap:18px;margin:24px auto 86px}.stat{width:180px;padding:20px 12px;border:1px solid #166534;border-radius:18px;background:linear-gradient(145deg,#14532d,#052e16);text-align:center;box-shadow:0 8px 25px #0005}.stat b{display:block;font-size:32px}.stat small{font-size:11px;letter-spacing:1.5px;color:#8eadd0}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}.search{flex:1;min-width:220px;background:#071426;border:1px solid #166534;border-radius:15px;padding:17px 20px;color:white;outline:none;font-size:15px}.search:focus{border-color:#4ade80;box-shadow:0 0 0 3px #22c55e24}.filters{display:flex;gap:5px;padding:5px;border:1px solid #173d68;border-radius:15px;background:#071426}.filters button,.sort{border:0;background:transparent;color:#a8bad3;padding:11px 17px;border-radius:10px;cursor:pointer}.filters button.active,.filters button:hover{background:#22c55e;color:white;box-shadow:0 2px 14px #22c55e55}.sort{border:1px solid #173d68;background:#071426;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{border:1px solid #166534;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#14532d,#052e16);min-height:190px;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-3px);border-color:#4ade80;box-shadow:0 12px 28px #00152e}
+.cardtop{height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse at 50% 20%,#14532d,#052e16 70%);border-bottom:1px solid #163b64}.chip{position:absolute;left:12px;top:12px;font-size:9px;letter-spacing:1px;border:1px solid #25834b;color:#bbf7d0;border-radius:20px;padding:4px 8px;background:#052e16}.symbol{font-size:32px;color:#86efac;text-shadow:0 0 18px #22c55e}.cardtop h3{font-size:17px;letter-spacing:1px;margin:5px 0 0}.cardtop small{font-size:9px;color:#8eadd0;letter-spacing:1.5px}.cardbody{padding:13px 15px}.cardbody b{font-size:13px}.cardbody p{margin:5px 0 0;color:#91afd0;font-size:11px;min-height:32px}.cardfoot{display:flex;justify-content:space-between;color:#6f94bd;font-size:10px;margin-top:10px}.empty{display:none;grid-column:1/-1;text-align:center;padding:45px 15px;border:1px dashed #166534;border-radius:15px;color:#9bb8d8}.empty strong{display:block;color:white;font-size:18px}
 .page{display:none}.page.active{display:block}.subhead{display:flex;align-items:end;justify-content:space-between;margin:26px 0 15px}.subhead h2{margin:0;font-size:22px}.subhead p{margin:3px 0 0;color:var(--muted)}
 footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
 @media(max-width:760px){.top{height:auto;min-height:60px;padding:10px 14px;gap:10px;flex-wrap:wrap}.brandmini{width:100%;font-size:16px}.topright{position:absolute;right:12px;top:9px;gap:6px}.discord{display:none}.profile{padding:4px 7px;font-size:10px}.role{display:none}.avatar{width:25px;height:25px}nav{overflow:auto;order:2;width:100%;flex:none}nav button{white-space:nowrap;padding:8px 10px;font-size:12px}.topaction{padding:7px 9px;font-size:11px}.wrap{padding:18px 14px 34px}.hero{padding:45px 8px 10px}.mark{width:190px;height:135px;font-size:70px}.mark:before{width:185px;height:55px}.crown{font-size:32px}.stats{margin:17px auto 36px;gap:8px}.stat{width:31%;max-width:112px;padding:13px 7px}.stat b{font-size:24px}.stat small{font-size:8px}.controls{gap:8px}.search{flex-basis:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{min-height:180px}.cardtop{height:100px}.cardtop h3{font-size:14px}.cardbody{padding:11px}.cardbody p{font-size:10px}}
@@ -25,7 +25,7 @@ footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
 </head>
 <body>
 <header class="top">
-  <div class="brandmini"><span class="brandicon">♛</span>LEX STUDIO</div>
+  <div class="brandmini"><span class="brandicon">♛</span>RX STUDIO</div>
   <nav id="nav">
     <button class="active" data-page="home">Plugins</button>
     <button data-page="about">Licenses</button>
@@ -37,7 +37,7 @@ footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
 <section class="page active" id="home">
   <div class="hero">
     <div class="mark"><span class="crown">♛</span>LX</div>
-    <h1>LEX STUDIO</h1>
+    <h1>RX STUDIO</h1>
     <div class="tagline">PLUGINS • MODS • DEVELOPER TOOLS</div>
     <p>Explore tools, build projects, and manage your workspace.</p>
   </div>
@@ -56,7 +56,7 @@ footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
   <div class="grid" id="cards">
     <div class="empty" id="empty" style="display:block"><strong>No Plugin available</strong>Plugin and cards have been removed.</div>
   </div>
-  <footer>© 2026 LEX-STUDIO · Developer Workspace</footer>
+  <footer>© 2026 RX-STUDIO · Developer Workspace</footer>
 </section>
 <section class="page" id="workspace"><div class="subhead"><div><h2>Workspace</h2><p>Build, explore, and organize your development work.</p></div></div><div class="grid">
   <article class="card"><div class="cardtop"><div class="symbol">&lt;/&gt;</div><h3>CODE LAB</h3></div><div class="cardbody"><b>Code Lab</b><p>Start planning your next coding project.</p></div></article>
@@ -68,7 +68,7 @@ footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
   <article class="card"><div class="cardbody"><b>Device safety</b><p><label><input type="checkbox"> Keep apps and devices updated</label></p><p><label><input type="checkbox"> Back up important files</label></p></div></article>
   <article class="card"><div class="cardbody"><b>Network safety</b><p><label><input type="checkbox"> Review firewall settings</label></p><p><label><input type="checkbox"> Check account activity</label></p></div></article>
 </div></section>
-<section class="page" id="about"><div class="subhead"><div><h2>About LEX-STUDIO</h2><p>Developer Workspace • Cyber Tools</p></div></div><div class="empty" style="display:block"><strong>LEX-STUDIO</strong>A modern dark-blue workspace for development and cybersecurity learning.</div></section>
+<section class="page" id="about"><div class="subhead"><div><h2>About RX-STUDIO</h2><p>Developer Workspace • Cyber Tools</p></div></div><div class="empty" style="display:block"><strong>RX-STUDIO</strong>A modern dark-blue workspace for development and cybersecurity learning.</div></section>
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -76,15 +76,15 @@ footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
 
 <!-- Authentication dialog -->
 <div id="authModal" style="display:none;position:fixed;inset:0;background:#000b;z-index:99;align-items:center;justify-content:center;padding:18px">
-  <div style="width:min(420px,100%);background:#071426;border:1px solid #1b4778;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0008">
-    <h2 id="authTitle" style="margin-top:0">Sign in to LEX-STUDIO</h2>
+  <div style="width:min(420px,100%);background:#071426;border:1px solid #166534;border-radius:18px;padding:24px;box-shadow:0 20px 60px #0008">
+    <h2 id="authTitle" style="margin-top:0">Sign in to RX-STUDIO</h2>
     <form id="authForm">
-      <label style="display:block;margin:12px 0 6px">Email</label><input id="authEmail" type="email" required placeholder="you@example.com" style="width:100%;padding:12px;border-radius:10px;background:#030712;color:white;border:1px solid #1b4778">
-      <label style="display:block;margin:12px 0 6px">Password</label><input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters" style="width:100%;padding:12px;border-radius:10px;background:#030712;color:white;border:1px solid #1b4778">
+      <label style="display:block;margin:12px 0 6px">Email</label><input id="authEmail" type="email" required placeholder="you@example.com" style="width:100%;padding:12px;border-radius:10px;background:#030712;color:white;border:1px solid #166534">
+      <label style="display:block;margin:12px 0 6px">Password</label><input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters" style="width:100%;padding:12px;border-radius:10px;background:#030712;color:white;border:1px solid #166534">
       <p id="authError" style="color:#ff8b8b"></p>
-      <button id="authSubmit" type="submit" style="width:100%;padding:12px;border:0;border-radius:10px;background:#1677ff;color:white;font-weight:bold;cursor:pointer">Sign in</button>
+      <button id="authSubmit" type="submit" style="width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:white;font-weight:bold;cursor:pointer">Sign in</button>
     </form>
-    <p style="margin-bottom:6px"><button id="switchAuth" type="button" style="background:none;border:0;color:#4da3ff;cursor:pointer">Create an account</button></p>
+    <p style="margin-bottom:6px"><button id="switchAuth" type="button" style="background:none;border:0;color:#86efac;cursor:pointer">Create an account</button></p>
     <button id="closeAuth" type="button" style="background:none;border:0;color:#91a7c4;cursor:pointer">Close</button>
   </div>
 </div>
@@ -162,7 +162,7 @@ try{
     signupMode=!signupMode;
 
     document.getElementById('authTitle').textContent=
-      signupMode?'Create LEX-STUDIO account':'Sign in to LEX-STUDIO';
+      signupMode?'Create RX-STUDIO account':'Sign in to RX-STUDIO';
 
     authSubmit.textContent=signupMode?'Sign up':'Sign in';
 
