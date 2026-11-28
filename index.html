@@ -3,75 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#06152d">
+<meta name="theme-color" content="#080808">
 <title>LEX-STUDIO | Developer Hub</title>
 <style>
-:root{--bg:#050d20;--panel:#091a35;--panel2:#0d2342;--line:#174477;--blue:#078cff;--cyan:#4bdcff;--text:#edf7ff;--muted:#91afd0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 12%,#102d56 0,transparent 43%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
-button,input{font:inherit}.top{height:66px;border-bottom:1px solid #163b67;background:#061329eF;display:flex;align-items:center;gap:28px;padding:0 26px;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
-.brandmini{font-weight:950;letter-spacing:2px;font-size:18px;white-space:nowrap}.brandmini span{color:var(--cyan)}
-nav{display:flex;align-items:center;gap:8px;flex:1}nav button,.topaction{background:transparent;border:1px solid transparent;color:#b5cce7;padding:9px 13px;border-radius:10px;cursor:pointer}nav button.active,nav button:hover{background:#0b2a50;border-color:#1760a0;color:white;box-shadow:0 0 18px #078cff25}
-.topaction{border-color:#194775;background:#091d39}
-.authbar{margin-left:auto;display:flex;align-items:center;gap:12px}
-.discord-btn,.auth-btn{border:1px solid #333;background:#050505;color:#f4f4f4;padding:12px 20px;border-radius:14px;cursor:pointer;text-decoration:none;font:inherit}
-.discord-btn:hover,.auth-btn:hover{border-color:#777;background:#111}
-.profile-pill{display:none;align-items:center;gap:12px;padding:7px 12px;border:1px solid #292929;border-radius:50px;background:#090909;max-width: min(54vw,520px)}
-.profile-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;background:#292929;color:white;font-size:21px;font-weight:800;overflow:hidden}
-.profile-avatar img{width:100%;height:100%;object-fit:cover}
-.profile-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.user-badge{border:1px solid #333;border-radius:30px;padding:6px 12px;color:#aaa;font-size:11px;letter-spacing:1px}
-.auth-btn{white-space:nowrap}
-@media(max-width:760px){.authbar{width:100%;order:3;margin:0;justify-content:space-between}.profile-pill{flex:1;min-width:0}.profile-name{max-width:34vw}.discord-btn,.auth-btn{padding:10px 13px;font-size:12px}}
-.wrap{max-width:1180px;margin:auto;padding:34px 24px 48px}
-.hero{text-align:center;padding:28px 12px 22px}.mark{width:112px;height:92px;margin:0 auto 8px;position:relative;display:grid;place-items:center;color:white;font-weight:1000;font-size:52px;letter-spacing:-5px;text-shadow:0 0 20px #1caeff}.mark:before{content:"";position:absolute;width:118px;height:38px;border:4px solid var(--cyan);border-left-color:transparent;border-radius:50%;transform:rotate(-18deg);filter:drop-shadow(0 0 8px #08a9ff)}.crown{position:absolute;top:-3px;font-size:23px;color:#bdefff;letter-spacing:0;text-shadow:0 0 12px #16aaff}.hero h1{margin:0;font-size:clamp(26px,4vw,39px);letter-spacing:5px;font-weight:950}.hero h1 span{color:var(--cyan)}.tagline{font-size:11px;letter-spacing:3px;color:#78cfff;margin-top:4px}.hero p{color:var(--muted);margin:12px 0 0}
-.stats{display:flex;justify-content:center;gap:12px;margin:20px auto 34px}.stat{width:112px;padding:13px 10px;border:1px solid #1a4777;border-radius:14px;background:linear-gradient(145deg,#0b2141,#07152b);text-align:center;box-shadow:0 8px 25px #0003}.stat b{display:block;font-size:23px}.stat small{font-size:9px;letter-spacing:1.5px;color:#91afd0}
-.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}.search{flex:1;min-width:180px;background:#081a34;border:1px solid #1b4774;border-radius:12px;padding:12px 15px;color:white;outline:none}.search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #08a9ff20}.filters{display:flex;gap:5px;padding:4px;border:1px solid #1b4774;border-radius:12px;background:#07172e}.filters button,.sort{border:0;background:transparent;color:#a9c3df;padding:8px 12px;border-radius:9px;cursor:pointer}.filters button.active,.filters button:hover{background:linear-gradient(120deg,#087fe0,#12b9f4);color:white;box-shadow:0 0 15px #08a9ff55}.sort{border:1px solid #1b4774;background:#081a34}
+:root{--bg:#050505;--panel:#0b0b0b;--panel2:#111;--line:#242424;--blue:#bdbdbd;--cyan:#fff;--text:#f5f5f5;--muted:#929292}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#171717 0,transparent 48%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}.top{height:72px;border-bottom:1px solid #202020;background:#050505ee;display:flex;align-items:center;gap:26px;padding:0 4.2%;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brandmini{font-weight:950;letter-spacing:3px;font-size:18px;white-space:nowrap}.brandmini span{color:#aaa}.brandicon{font-size:25px;margin-right:10px;color:white}
+nav{display:flex;align-items:center;gap:8px;flex:1}nav button,.topaction{background:transparent;border:1px solid transparent;color:#aaa;padding:10px 15px;border-radius:12px;cursor:pointer}nav button.active,nav button:hover{background:#171717;border-color:#292929;color:white;box-shadow:0 4px 18px #0008}
+.topaction{border-color:#292929;background:#090909;color:#eee}.topright{display:flex;align-items:center;gap:12px}.discord{border:1px solid #292929;background:#080808;color:#eee;padding:10px 16px;border-radius:13px;text-decoration:none;white-space:nowrap}.profile{display:flex;align-items:center;gap:10px;border:1px solid #292929;background:#101010;padding:6px 12px;border-radius:24px;color:#eee;white-space:nowrap}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#242424;font-weight:800}.role{font-size:9px;letter-spacing:1px;border:1px solid #333;border-radius:20px;padding:4px 8px;color:#aaa}.wrap{max-width:1440px;margin:auto;padding:38px 3.2% 48px}
+.hero{text-align:center;padding:86px 12px 22px}.mark{width:250px;height:180px;margin:0 auto 12px;position:relative;display:grid;place-items:center;color:white;font-weight:1000;font-size:94px;letter-spacing:-9px;text-shadow:0 0 24px #ffffff30}.mark:before{content:"";position:absolute;width:245px;height:70px;border:5px solid #eee;border-left-color:transparent;border-radius:50%;transform:rotate(-18deg);filter:drop-shadow(0 0 8px #ffffff25)}.crown{position:absolute;top:0;font-size:42px;color:#fff;letter-spacing:0;text-shadow:0 0 12px #ffffff55}.hero h1{margin:0;font-size:clamp(30px,4vw,46px);letter-spacing:6px;font-weight:950}.hero h1 span{color:#aaa}.tagline{font-size:11px;letter-spacing:3px;color:#aaa;margin-top:8px}.hero p{color:var(--muted);margin:14px 0 0}
+.stats{display:flex;justify-content:center;gap:18px;margin:24px auto 86px}.stat{width:180px;padding:20px 12px;border:1px solid #252525;border-radius:18px;background:linear-gradient(145deg,#101010,#080808);text-align:center;box-shadow:0 8px 25px #0005}.stat b{display:block;font-size:32px}.stat small{font-size:11px;letter-spacing:1.5px;color:#999}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}.search{flex:1;min-width:220px;background:#080808;border:1px solid #333;border-radius:15px;padding:17px 20px;color:white;outline:none;font-size:15px}.search:focus{border-color:#aaa;box-shadow:0 0 0 3px #ffffff12}.filters{display:flex;gap:5px;padding:5px;border:1px solid #292929;border-radius:15px;background:#080808}.filters button,.sort{border:0;background:transparent;color:#aaa;padding:11px 17px;border-radius:10px;cursor:pointer}.filters button.active,.filters button:hover{background:#f3f3f3;color:#111;box-shadow:0 2px 12px #fff2}.sort{border:1px solid #292929;background:#080808;min-width:180px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{border:1px solid #1b4774;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#0b2040,#061329);min-height:190px;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-3px);border-color:#22baff;box-shadow:0 12px 28px #00152e}
 .cardtop{height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse at 50% 20%,#123c6c,#081a34 70%);border-bottom:1px solid #163b64}.chip{position:absolute;left:12px;top:12px;font-size:9px;letter-spacing:1px;border:1px solid #2376aa;color:#a9eaff;border-radius:20px;padding:4px 8px;background:#092849}.symbol{font-size:32px;color:#57d4ff;text-shadow:0 0 18px #08a9ff}.cardtop h3{font-size:17px;letter-spacing:1px;margin:5px 0 0}.cardtop small{font-size:9px;color:#8eadd0;letter-spacing:1.5px}.cardbody{padding:13px 15px}.cardbody b{font-size:13px}.cardbody p{margin:5px 0 0;color:#91afd0;font-size:11px;min-height:32px}.cardfoot{display:flex;justify-content:space-between;color:#6f94bd;font-size:10px;margin-top:10px}.empty{display:none;grid-column:1/-1;text-align:center;padding:45px 15px;border:1px dashed #1b4774;border-radius:15px;color:#9bb8d8}.empty strong{display:block;color:white;font-size:18px}
 .page{display:none}.page.active{display:block}.subhead{display:flex;align-items:end;justify-content:space-between;margin:26px 0 15px}.subhead h2{margin:0;font-size:22px}.subhead p{margin:3px 0 0;color:var(--muted)}
 footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
-@media(max-width:760px){.top{height:auto;min-height:60px;padding:10px 14px;gap:12px;flex-wrap:wrap}.brandmini{width:100%;font-size:17px}nav{overflow:auto;order:2;width:100%;flex:none}nav button{white-space:nowrap;padding:8px 10px;font-size:12px}.topaction{position:absolute;right:14px;top:9px}.wrap{padding:18px 14px 34px}.hero{padding:20px 8px 10px}.stats{margin:17px auto 24px}.stat{width:31%;max-width:112px}.controls{gap:8px}.search{flex-basis:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{min-height:180px}.cardtop{height:100px}.cardtop h3{font-size:14px}.cardbody{padding:11px}.cardbody p{font-size:10px}}
+@media(max-width:760px){.top{height:auto;min-height:60px;padding:10px 14px;gap:10px;flex-wrap:wrap}.brandmini{width:100%;font-size:16px}.topright{position:absolute;right:12px;top:9px;gap:6px}.discord{display:none}.profile{padding:4px 7px;font-size:10px}.role{display:none}.avatar{width:25px;height:25px}nav{overflow:auto;order:2;width:100%;flex:none}nav button{white-space:nowrap;padding:8px 10px;font-size:12px}.topaction{padding:7px 9px;font-size:11px}.wrap{padding:18px 14px 34px}.hero{padding:45px 8px 10px}.mark{width:190px;height:135px;font-size:70px}.mark:before{width:185px;height:55px}.crown{font-size:32px}.stats{margin:17px auto 36px;gap:8px}.stat{width:31%;max-width:112px;padding:13px 7px}.stat b{font-size:24px}.stat small{font-size:8px}.controls{gap:8px}.search{flex-basis:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{min-height:180px}.cardtop{height:100px}.cardtop h3{font-size:14px}.cardbody{padding:11px}.cardbody p{font-size:10px}}
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.filters button{padding:7px 9px;font-size:11px}.sort{padding:7px 9px;font-size:11px}.hero p{font-size:12px}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brandmini">LEX<span>-</span>STUDIO</div>
+  <div class="brandmini"><span class="brandicon">♛</span>LEX STUDIO</div>
   <nav id="nav">
-    <button class="active" data-page="home">Home</button>
-    <button data-page="workspace">Workspace</button>
-    <button data-page="security">Security</button>
-    <button data-page="about">About</button>
+    <button class="active" data-page="home">Plugins</button>
+    <button data-page="about">Licenses</button>
+    <button data-page="workspace">Dashboard</button>
   </nav>
-  <div class="authbar">
-    <a class="discord-btn" id="discordBtn" href="#" target="_blank" rel="noopener noreferrer">Discord</a>
-    <div class="profile-pill" id="profilePill" aria-live="polite">
-      <div class="profile-avatar" id="profileAvatar">G</div>
-      <span class="profile-name" id="profileName">Signed in</span>
-      <span class="user-badge">USER</span>
-    </div>
-    <button class="auth-btn" id="authBtn" type="button">Sign In</button>
-  </div>
+  <div class="topright"><a class="discord" href="https://discord.com" target="_blank" rel="noopener">Discord</a><div class="profile"><span class="avatar" id="avatar">G</span><strong id="profileName">Guest</strong><span class="role">USER</span></div><button class="topaction" id="authBtn">Sign in</button></div>
 </header>
 <main class="wrap">
 <section class="page active" id="home">
   <div class="hero">
-    <div class="mark"><span class="crown">♛</span>LS</div>
-    <h1>LEX<span>-</span>STUDIO</h1>
-    <div class="tagline">DEVELOPER WORKSPACE • CYBER TOOLS</div>
-    <p>Build smarter. Stay secure. Create something great.</p>
+    <div class="mark"><span class="crown">♛</span>LX</div>
+    <h1>LEX STUDIO</h1>
+    <div class="tagline">PLUGINS • MODS • DEVELOPER TOOLS</div>
+    <p>Explore tools, build projects, and manage your workspace.</p>
   </div>
   <div class="stats">
-    <div class="stat"><b id="sectionCount">06</b><small>SECTIONS</small></div>
-    <div class="stat"><b>04</b><small>QUICK TOOLS</small></div>
+    <div class="stat"><b id="sectionCount">06</b><small>TOOLS</small></div>
+    <div class="stat"><b>04</b><small>QUICK ACCESS</small></div>
     <div class="stat"><b>24/7</b><small>WORKSPACE</small></div>
   </div>
   <div class="controls">
-    <input class="search" id="search" placeholder="Search workspace..." aria-label="Search workspace">
+    <input class="search" id="search" placeholder="Search plugins..." aria-label="Search plugins">
     <div class="filters" id="filters">
       <button class="active" data-filter="all">All</button><button data-filter="build">Build</button><button data-filter="security">Security</button>
     </div>
-    <select class="sort" id="sort" aria-label="Sort sections"><option value="default">Featured</option><option value="az">A to Z</option></select>
+    <select class="sort" id="sort" aria-label="Sort sections"><option value="default">Newest</option><option value="az">A to Z</option></select>
   </div>
   <div class="grid" id="cards">
     <article class="card" data-category="build" data-title="Command Directory" data-page="workspace"><div class="cardtop"><span class="chip">WORKSPACE</span><div class="symbol">⌁</div><h3>COMMAND DIRECTORY</h3><small>LEX-STUDIO TOOLS</small></div><div class="cardbody"><b>Command Directory</b><p>Browse useful commands, shortcuts, and references.</p><div class="cardfoot"><span>⌘ QUICK ACCESS</span><span>OPEN ↗</span></div></div></article>
@@ -96,99 +76,13 @@ footer{text-align:center;color:#6d8fb7;font-size:11px;padding:28px 0 0}
 </div></section>
 <section class="page" id="about"><div class="subhead"><div><h2>About LEX-STUDIO</h2><p>Developer Workspace • Cyber Tools</p></div></div><div class="empty" style="display:block"><strong>LEX-STUDIO</strong>A modern dark-blue workspace for development and cybersecurity learning.</div></section>
 </main>
-<!-- Firebase Authentication (Google Sign-In) -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
-/*
-  SETUP REQUIRED:
-  1. Create a Firebase project at https://console.firebase.google.com/
-  2. Add a Web App and paste its config values below.
-  3. In Authentication > Sign-in method, enable Google.
-  4. Add your website domain under Authentication > Settings > Authorized domains.
-*/
-const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
-};
-
-// Paste your Discord invite URL here when ready.
-const DISCORD_URL = "";
-
-const firebaseReady = Object.values(firebaseConfig).every(
-  value => value && !value.startsWith("YOUR_")
-);
-if (firebaseReady && !firebase.apps.length) firebase.initializeApp(firebaseConfig);
-
-const authBtn = document.getElementById("authBtn");
-const profilePill = document.getElementById("profilePill");
-const profileName = document.getElementById("profileName");
-const profileAvatar = document.getElementById("profileAvatar");
-const discordBtn = document.getElementById("discordBtn");
-
-discordBtn.addEventListener("click", event => {
-  if (!DISCORD_URL) {
-    event.preventDefault();
-    alert("Add your Discord invite URL in the DISCORD_URL setting.");
-    return;
-  }
-  discordBtn.href = DISCORD_URL;
-});
-
-authBtn.addEventListener("click", async () => {
-  if (!firebaseReady) {
-    alert("Google Sign-In is not configured yet. Add your Firebase web config first.");
-    return;
-  }
-  const auth = firebase.auth();
-  if (auth.currentUser) {
-    if (confirm("Are you sure you want to log out?")) {
-      try {
-        await auth.signOut();
-      } catch (error) {
-        alert("Could not log out: " + error.message);
-      }
-    }
-  } else {
-    const provider = new firebase.auth.GoogleAuthProvider();
-    try {
-      await auth.signInWithPopup(provider);
-    } catch (error) {
-      alert("Google Sign-In failed: " + error.message);
-    }
-  }
-});
-
-function showSignedOut() {
-  profilePill.style.display = "none";
-  authBtn.textContent = "Sign In";
-}
-function showSignedIn(user) {
-  profilePill.style.display = "flex";
-  profileName.textContent = user.displayName || user.email || "Google User";
-  profileAvatar.replaceChildren();
-  if (user.photoURL) {
-    const image = document.createElement("img");
-    image.src = user.photoURL;
-    image.alt = "Google profile";
-    profileAvatar.appendChild(image);
-  } else {
-    profileAvatar.textContent = (user.displayName || "G").charAt(0).toUpperCase();
-  }
-  authBtn.textContent = "Log Out";
-}
-if (firebaseReady) {
-  firebase.auth().onAuthStateChanged(user => user ? showSignedIn(user) : showSignedOut());
-} else {
-  showSignedOut();
-}
-
 const pages=[...document.querySelectorAll('.page')];
 function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 document.querySelectorAll('.card[data-page]').forEach(c=>c.addEventListener('click',()=>go(c.dataset.page)));
+let signedIn=false;
+document.getElementById('authBtn').addEventListener('click',()=>{signedIn=!signedIn;document.getElementById('authBtn').textContent=signedIn?'Log out':'Sign in';document.getElementById('profileName').textContent=signedIn?'Lex User':'Guest';document.getElementById('avatar').textContent=signedIn?'L':'G';});
 const cards=[...document.querySelectorAll('#cards .card')],search=document.getElementById('search'),empty=document.getElementById('empty');let filter='all';
 function update(){let q=search.value.toLowerCase(),shown=0;cards.forEach(c=>{let ok=c.dataset.title.toLowerCase().includes(q)&&(filter==='all'||c.dataset.category===filter);c.style.display=ok?'':'none';if(ok)shown++;});empty.style.display=shown?'none':'block';}
 search.addEventListener('input',update);
