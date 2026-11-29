@@ -546,6 +546,16 @@ footer{color:#777}
   .card{border-radius:18px}
 }
 
+/* RX-STUDIO green background */
+body, html { background: #061a0d !important; }
+body {
+  background-image: radial-gradient(ellipse at top, rgba(20, 110, 50, .28), transparent 62%) !important;
+}\n
+#pluginModal label{display:block;margin:12px 0 6px;color:#c9f7d3;font-size:13px}
+#pluginModal input,#pluginModal textarea,#pluginModal select{width:100%;box-sizing:border-box;background:#061a0d;color:#fff;border:1px solid #286b3c;border-radius:11px;padding:12px;font:inherit}
+#pluginModal textarea{min-height:86px;resize:vertical}
+#addPluginBtn{background:#15803d!important;color:#fff!important;border:1px solid #4ade80!important;border-radius:12px!important;padding:11px 16px!important;box-shadow:0 0 16px #22c55e44}
+
 </style>
 </head>
 
@@ -602,11 +612,12 @@ footer{color:#777}
     </div>
   </div>
 
-  <div class="market-heading">
+  <div class="market-heading" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
     <div>
       <h2>Plugin Marketplace</h2>
       <p>Explore available RX-STUDIO products.</p>
     </div>
+    <button type="button" id="addPluginBtn" class="primary">＋ Add Plugin</button>
   </div>
 
   <div class="controls">
@@ -698,6 +709,26 @@ footer{color:#777}
 
 </main>
 
+
+<!-- ADD PLUGIN MODAL -->
+<div id="pluginModal" style="display:none;position:fixed;inset:0;background:#000c;z-index:98;align-items:center;justify-content:center;padding:18px;overflow:auto">
+  <form id="pluginForm" style="width:min(480px,100%);max-height:90vh;overflow:auto;background:#0b2414;border:1px solid #22c55e;border-radius:20px;padding:22px;box-shadow:0 0 30px #16a34a44">
+    <h2 style="margin-top:0">Add New Plugin Card</h2>
+    <label>Plugin name</label><input id="pluginTitle" required maxlength="60" placeholder="e.g. ZyverionTier">
+    <label>Description</label><textarea id="pluginDescription" required maxlength="240" placeholder="What does your plugin do?"></textarea>
+    <label>Version</label><input id="pluginVersion" required maxlength="20" placeholder="e.g. 1.0">
+    <label>Type</label><select id="pluginType"><option value="plugin">Plugin</option><option value="schematic">Schematic</option></select>
+    <label>Price category</label><select id="pluginPrice"><option value="build">Free</option><option value="security">Premium+</option></select>
+    <label>Download link</label><input id="pluginDownload" type="url" required placeholder="https://...">
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button type="submit" class="primary" style="flex:1">Save Card</button>
+      <button type="button" id="cancelPluginBtn" style="flex:1">Cancel</button>
+    </div>
+    <p style="font-size:12px;color:#a7c9ad">Cards are saved in this browser on this device.</p>
+    <p id="pluginFormError" style="color:#fca5a5"></p>
+  </form>
+</div>
+
 <!-- AUTH MODAL -->
 <div id="authModal" style="
 display:none;
@@ -777,91 +808,4 @@ document.querySelectorAll('nav [data-page]').forEach(b=>{
 /* FIREBASE CONFIG */
 const firebaseConfig={
   apiKey:"AIzaSyCkwoipnfc-qnZn5Xrerkf2EhvI-7-3mUY",
-  authDomain:"lex-studio-c64ab.firebaseapp.com",
-  projectId:"lex-studio-c64ab",
-  storageBucket:"lex-studio-c64ab.firebasestorage.app",
-  messagingSenderId:"414495065002",
-  appId:"1:414495065002:web:d13a7082c130021f4fe1d3",
-  measurementId:"G-NQB3BGHY9H"
-};
-
-const authModal=document.getElementById('authModal');
-const authForm=document.getElementById('authForm');
-const authError=document.getElementById('authError');
-const authBtn=document.getElementById('authBtn');
-const authSubmit=document.getElementById('authSubmit');
-
-let signupMode=false;
-
-function showAuth(){
-  authModal.style.display='flex';
-  authError.textContent='';
-}
-
-function hideAuth(){
-  authModal.style.display='none';
-}
-
-try{
-  if(!firebase.apps.length){
-    firebase.initializeApp(firebaseConfig);
-  }
-
-  const auth=firebase.auth();
-
-  authBtn.addEventListener('click',async()=>{
-    if(auth.currentUser){
-      try{
-        await auth.signOut();
-      }catch(error){
-        authError.textContent=error.message;
-      }
-    }else{
-      showAuth();
-    }
-  });
-
-  document.getElementById('closeAuth').addEventListener('click',hideAuth);
-
-  document.getElementById('switchAuth').addEventListener('click',()=>{
-    signupMode=!signupMode;
-
-    document.getElementById('authTitle').textContent=
-      signupMode?'Create RX-STUDIO account':'Sign in to RX-STUDIO';
-
-    authSubmit.textContent=signupMode?'Sign up':'Sign in';
-
-    document.getElementById('switchAuth').textContent=
-      signupMode?'Already have an account? Sign in':'Create an account';
-
-    authError.textContent='';
-  });
-
-  authForm.addEventListener('submit',async(e)=>{
-    e.preventDefault();
-
-    const email=document.getElementById('authEmail').value.trim();
-    const password=document.getElementById('authPassword').value;
-
-    authError.textContent='';
-    authSubmit.disabled=true;
-    authSubmit.textContent='Please wait...';
-
-    try{
-      if(signupMode){
-        await auth.createUserWithEmailAndPassword(email,password);
-      }else{
-        await auth.signInWithEmailAndPassword(email,password);
-      }
-
-      hideAuth();
-
-    }catch(error){
-      const messages={
-        'auth/invalid-email':'Invalid email address.',
-        'auth/user-not-found':'Account not found.',
-        'auth/wrong-password':'Incorrect password.',
-        'auth/invalid-credential':'Incorrect email or password.',
-        'auth/email-already-in-use':'Email already registered.',
-        'auth/weak-password':'Password must be at least 6 characters.',
-        'auth/too-man
+  authDomain:"lex-studio-c64ab.firebaseapp.
