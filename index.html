@@ -556,6 +556,163 @@ body {
 #pluginModal textarea{min-height:86px;resize:vertical}
 #addPluginBtn{background:#15803d!important;color:#fff!important;border:1px solid #4ade80!important;border-radius:12px!important;padding:11px 16px!important;box-shadow:0 0 16px #22c55e44}
 
+
+/* RX-STUDIO: BLACK + GREEN GLOW / MINIMAL ANIMATED THEME */
+:root{
+  --bg:#020604;
+  --panel:#07130b;
+  --panel2:#0b1d10;
+  --line:#14532d;
+  --green:#22c55e;
+  --cyan:#86efac;
+  --text:#ecfdf5;
+  --muted:#9ab6a2;
+}
+html,body{
+  background:#020604 !important;
+  color:#ecfdf5 !important;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(34,197,94,.20),transparent 48%),
+    radial-gradient(ellipse at 90% 75%,rgba(22,101,52,.10),transparent 42%),
+    #020604 !important;
+  background-attachment:fixed !important;
+  animation:rx-bg-pulse 9s ease-in-out infinite alternate;
+}
+@keyframes rx-bg-pulse{
+  from{background-position:50% 0%,90% 75%,0 0}
+  to{background-position:50% 8%,85% 68%,0 0}
+}
+.top{
+  background:rgba(2,8,4,.91) !important;
+  border-bottom:1px solid #14532d !important;
+  box-shadow:0 8px 30px rgba(0,0,0,.45),0 1px 18px rgba(34,197,94,.08);
+}
+.brandmini,.brandmini span,.hero h1,.hero h1 span,.tagline,
+.market-heading h2,.subhead h2,.symbol,.crown,.cardtop h3{
+  color:#bbf7d0 !important;
+  text-shadow:0 0 7px rgba(34,197,94,.8),0 0 18px rgba(34,197,94,.42);
+}
+.hero p,.market-heading p,.subhead p,.cardtop small,.cardbody p{
+  color:#9ab6a2 !important;
+}
+.mark{
+  color:#ecfdf5 !important;
+  text-shadow:0 0 16px rgba(34,197,94,.8),0 0 38px rgba(34,197,94,.35) !important;
+  animation:rx-mark-glow 3s ease-in-out infinite alternate;
+}
+.mark:before{
+  border-color:#22c55e !important;
+  border-left-color:transparent !important;
+  filter:drop-shadow(0 0 8px #22c55e) !important;
+}
+@keyframes rx-mark-glow{
+  from{filter:drop-shadow(0 0 2px rgba(34,197,94,.25))}
+  to{filter:drop-shadow(0 0 13px rgba(34,197,94,.65))}
+}
+.stat,.card,.empty,.search,.filters,.sort,.category,
+.discord,.profile,.topaction{
+  background:linear-gradient(145deg,#0b1c10,#050b07) !important;
+  border:1px solid #14532d !important;
+  border-radius:20px !important;
+  box-shadow:0 8px 26px rgba(0,0,0,.35),inset 0 1px rgba(134,239,172,.035);
+}
+.stat{
+  animation:rx-card-in .65s ease both;
+}
+.card{
+  overflow:hidden;
+  border-radius:22px !important;
+  animation:rx-card-in .55s ease both;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease !important;
+}
+.card:hover{
+  transform:translateY(-5px) scale(1.012) !important;
+  border-color:#4ade80 !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 22px rgba(34,197,94,.18) !important;
+}
+@keyframes rx-card-in{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.cardtop{
+  background:radial-gradient(ellipse at 50% 0%,#12351d,#07130b 75%) !important;
+  border-bottom:1px solid #14532d !important;
+}
+.cardbody{background:transparent}
+.cardbody b,.stat b{
+  color:#dcfce7;
+  text-shadow:0 0 10px rgba(34,197,94,.22);
+}
+.chip{
+  background:#07130b !important;
+  border:1px solid #22c55e !important;
+  color:#bbf7d0 !important;
+  border-radius:999px !important;
+}
+.search,.sort,.filters,.category{
+  color:#ecfdf5 !important;
+  background:#07130b !important;
+}
+.search:focus{
+  border-color:#4ade80 !important;
+  box-shadow:0 0 0 3px rgba(34,197,94,.13),0 0 18px rgba(34,197,94,.18) !important;
+}
+nav button.active,nav button:hover,
+.filters button.active,.filters button:hover,
+.category.active,.category:hover{
+  background:#14532d !important;
+  color:#ecfdf5 !important;
+  border-color:#4ade80 !important;
+  box-shadow:0 0 16px rgba(34,197,94,.2);
+}
+.empty{
+  color:#9ab6a2 !important;
+  border-style:dashed !important;
+}
+.empty strong{color:#bbf7d0 !important;text-shadow:0 0 10px rgba(34,197,94,.4)}
+#pluginModal>form{
+  background:#07130b !important;
+  border:1px solid #22c55e !important;
+  border-radius:22px !important;
+  box-shadow:0 20px 70px rgba(0,0,0,.8),0 0 25px rgba(34,197,94,.16) !important;
+}
+#pluginModal h2,#pluginModal label{
+  color:#bbf7d0 !important;
+  text-shadow:0 0 9px rgba(34,197,94,.35);
+}
+#pluginModal input,#pluginModal textarea,#pluginModal select{
+  background:#020604 !important;
+  color:#ecfdf5 !important;
+  border:1px solid #286b3c !important;
+  border-radius:13px !important;
+}
+#addPluginBtn,#pluginForm button[type="submit"],#authSubmit{
+  background:linear-gradient(135deg,#15803d,#166534) !important;
+  color:#fff !important;
+  border:1px solid #4ade80 !important;
+  border-radius:13px !important;
+  box-shadow:0 0 16px rgba(34,197,94,.2);
+}
+#authModal>div{
+  background:#07130b !important;
+  border:1px solid #14532d !important;
+  border-radius:22px !important;
+  box-shadow:0 20px 70px rgba(0,0,0,.8),0 0 24px rgba(34,197,94,.12) !important;
+}
+#authForm input{
+  background:#020604 !important;
+  color:#ecfdf5 !important;
+  border:1px solid #286b3c !important;
+  border-radius:13px !important;
+}
+#switchAuth{color:#bbf7d0 !important}
+footer{color:#6f9b7a !important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+
 </style>
 </head>
 
@@ -666,146 +823,4 @@ body {
       </div>
       <div class="cardbody">
         <b>Code Lab</b>
-        <p>Start planning your next coding project.</p>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cardtop">
-        <div class="symbol">⌁</div>
-        <h3>COMMAND DIRECTORY</h3>
-      </div>
-      <div class="cardbody">
-        <b>Commands</b>
-        <p>Keep useful commands and notes together.</p>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="cardtop">
-        <div class="symbol">⚒</div>
-        <h3>DEVELOPER TOOLS</h3>
-      </div>
-      <div class="cardbody">
-        <b>Utilities</b>
-        <p>Simple tools for everyday development.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- LICENSES -->
-<section class="page" id="about">
-  <div class="subhead">
-    <h2>Licenses</h2>
-    <p>Manage your RX-STUDIO licenses.</p>
-  </div>
-
-  <div class="empty">
-    <strong>RX-STUDIO Licenses</strong>
-    Your purchased licenses will appear here.
-  </div>
-</section>
-
-</main>
-
-
-<!-- ADD PLUGIN MODAL -->
-<div id="pluginModal" style="display:none;position:fixed;inset:0;background:#000c;z-index:98;align-items:center;justify-content:center;padding:18px;overflow:auto">
-  <form id="pluginForm" style="width:min(480px,100%);max-height:90vh;overflow:auto;background:#0b2414;border:1px solid #22c55e;border-radius:20px;padding:22px;box-shadow:0 0 30px #16a34a44">
-    <h2 style="margin-top:0">Add New Plugin Card</h2>
-    <label>Plugin name</label><input id="pluginTitle" required maxlength="60" placeholder="e.g. ZyverionTier">
-    <label>Description</label><textarea id="pluginDescription" required maxlength="240" placeholder="What does your plugin do?"></textarea>
-    <label>Version</label><input id="pluginVersion" required maxlength="20" placeholder="e.g. 1.0">
-    <label>Type</label><select id="pluginType"><option value="plugin">Plugin</option><option value="schematic">Schematic</option></select>
-    <label>Price category</label><select id="pluginPrice"><option value="build">Free</option><option value="security">Premium+</option></select>
-    <label>Download link</label><input id="pluginDownload" type="url" required placeholder="https://...">
-    <div style="display:flex;gap:10px;margin-top:16px">
-      <button type="submit" class="primary" style="flex:1">Save Card</button>
-      <button type="button" id="cancelPluginBtn" style="flex:1">Cancel</button>
-    </div>
-    <p style="font-size:12px;color:#a7c9ad">Cards are saved in this browser on this device.</p>
-    <p id="pluginFormError" style="color:#fca5a5"></p>
-  </form>
-</div>
-
-<!-- AUTH MODAL -->
-<div id="authModal" style="
-display:none;
-position:fixed;
-inset:0;
-background:#000b;
-z-index:99;
-align-items:center;
-justify-content:center;
-padding:18px">
-
-  <div style="
-  width:min(420px,100%);
-  background:#071426;
-  border:1px solid #166534;
-  border-radius:18px;
-  padding:24px;
-  box-shadow:0 20px 60px #0008">
-
-    <h2 id="authTitle" style="margin-top:0">Sign in to RX-STUDIO</h2>
-
-    <form id="authForm">
-      <label>Email</label>
-      <input id="authEmail" type="email" required placeholder="you@example.com"
-      style="width:100%;padding:12px;margin-top:6px;border-radius:10px;background:#030712;color:white;border:1px solid #166534">
-
-      <label style="display:block;margin:12px 0 6px">Password</label>
-      <input id="authPassword" type="password" required minlength="6"
-      placeholder="At least 6 characters"
-      style="width:100%;padding:12px;border-radius:10px;background:#030712;color:white;border:1px solid #166534">
-
-      <p id="authError" style="color:#ff8b8b"></p>
-
-      <button id="authSubmit" type="submit"
-      style="width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:white;font-weight:bold;cursor:pointer">
-        Sign in
-      </button>
-    </form>
-
-    <p>
-      <button id="switchAuth" type="button"
-      style="background:none;border:0;color:#86efac;cursor:pointer">
-        Create an account
-      </button>
-    </p>
-
-    <button id="closeAuth" type="button"
-    style="background:none;border:0;color:#91a7c4;cursor:pointer">
-      Close
-    </button>
-  </div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-
-/* NAVIGATION */
-const pages=[...document.querySelectorAll('.page')];
-
-function go(id){
-  pages.forEach(p=>p.classList.toggle('active',p.id===id));
-
-  document.querySelectorAll('nav [data-page]').forEach(b=>{
-    b.classList.toggle('active',b.dataset.page===id);
-  });
-
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-document.querySelectorAll('nav [data-page]').forEach(b=>{
-  b.addEventListener('click',()=>go(b.dataset.page));
-});
-
-/* FIREBASE CONFIG */
-const firebaseConfig={
-  apiKey:"AIzaSyCkwoipnfc-qnZn5Xrerkf2EhvI-7-3mUY",
-  authDomain:"lex-studio-c64ab.firebaseapp.
+        <p>Start pla
